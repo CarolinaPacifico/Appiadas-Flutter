@@ -1,9 +1,9 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
-void main(){
-
+void main() {
   runApp(MyApp());
-
 }
 
 class MyApp extends StatelessWidget {
@@ -11,11 +11,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Appiadas' ,
-      home: AppiadasHome(),
-      );
+    return MaterialApp(title: 'Appiadas', home: AppiadasHome());
   }
+}
+
+class Piada {
+  final String pergunta;
+  final String resposta;
+
+  Piada({required this.pergunta, required this.resposta});
 }
 
 class AppiadasHome extends StatefulWidget {
@@ -26,27 +30,68 @@ class AppiadasHome extends StatefulWidget {
 }
 
 class _AppiadasHomeState extends State<AppiadasHome> {
+  final List<Piada> _piadas = [
+    Piada(
+      pergunta: "Por que o programador levou o computador ao médico?",
+      resposta: "Porque ele tava com bug.",
+    ),
+
+    Piada(pergunta: "Teste 1", resposta: "Resposta 1"),
+
+    Piada(pergunta: "Pergunta 2", resposta: "Resposta 2"),
+  ];
+
+  Piada _piadaSelecionada = Piada(
+    pergunta: "Aqui terá uma piada",
+    resposta: "",
+  );
+
+  void trocarPiada() {
+    setState(() {
+      var indice = Random().nextInt(_piadas.length);
+      _piadaSelecionada = _piadas[indice];
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       //appBar: AppBar(title: Text('Appiadas')),
       body: Container(
         width: double.infinity,
-        decoration: BoxDecoration(image: DecorationImage(image: AssetImage("images/background_joker.png"),
-        fit:BoxFit.cover
-        )
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("images/background_joker.png"),
+            fit: BoxFit.cover,
+          ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: [Text('Aqui terá uma piada',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 24,
-            fontStyle: FontStyle.italic,
-            fontWeight: FontWeight.bold,
-            color: Colors.orangeAccent
-          ))],
+          children: [
+            Text(
+              "${_piadaSelecionada.pergunta}\n\n${_piadaSelecionada.resposta}",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontStyle: FontStyle.italic,
+                fontWeight: FontWeight.bold,
+                color: Colors.orangeAccent,
+              ),
+            ),
+            SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                ),
+                onPressed: trocarPiada,
+                child: Text("Nova piada"),
+              ),
+            ),
+          ],
         ),
       ),
     );
